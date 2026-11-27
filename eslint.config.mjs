@@ -23,4 +23,10 @@ export default tseslint.config(
     ...playwright.configs['flat/recommended'],
     files: ['tests/**/*.ts'],
   },
+  {
+    files: ['tests/setup/**/*.ts'],
+    rules: {
+      'playwright/expect-expect': 'off',
+    },
+  },
 );

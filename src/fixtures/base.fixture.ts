@@ -9,6 +9,7 @@ import { AUTH_TOKEN_KEY, PRODUCT_NAME } from '../config/constants';
 import { ProductPage } from '../pages/ProductPage';
 import { CartPage } from '../pages/CartPage';
 import { CheckoutPage } from '../pages/CheckoutPage';
+import { RegisterResponse } from '../api/types';
 
 type Fixtures = {
   authenticatedPage: Page;
@@ -54,9 +55,10 @@ export const test = base.extend<Fixtures>({
     await use(PRODUCT_NAME);
   },
   authenticatedPage: async ({ page, usersApi, registeredUser }, use) => {
-    const res = await usersApi.login(registeredUser.email, registeredUser.password);
-    expect(res.status()).toBe(200);
-    const { access_token } = (await res.json()) as { access_token: string };
+    const access_token = await usersApi.loginAndGetToken(
+      registeredUser.email,
+      registeredUser.password,
+    );
 
     await page.addInitScript(
       ([key, value]) => localStorage.setItem(key, value),
@@ -68,14 +70,12 @@ export const test = base.extend<Fixtures>({
     const user = createUser();
     const registerResponse = await usersApi.register(user);
 
-    const { id } = (await registerResponse.json()) as { id: string };
+    const { id } = (await registerResponse.json()) as RegisterResponse;
 
     await use({ ...user, id });
 
     // teardown: admin deletes the user
-    const adminLogin = await usersApi.login(ADMIN_USER.email, ADMIN_USER.password);
-    expect(adminLogin.status(), 'Admin login failed').toBe(200);
-    const { access_token } = await adminLogin.json();
+    const access_token = await usersApi.loginAndGetToken(ADMIN_USER.email, ADMIN_USER.password);
     expect(access_token).toBeTruthy();
     await usersApi.deleteUser(id, access_token);
   },
