@@ -8,6 +8,7 @@ import { AccountPage } from '../pages/AccountPage';
 import { AUTH_TOKEN_KEY, PRODUCT_NAME } from '../config/constants';
 import { ProductPage } from '../pages/ProductPage';
 import { CartPage } from '../pages/CartPage';
+import { CheckoutPage } from '../pages/CheckoutPage';
 
 type Fixtures = {
   authenticatedPage: Page;
@@ -16,6 +17,7 @@ type Fixtures = {
   accountPage: AccountPage;
   productPage: ProductPage;
   cartPage: CartPage;
+  checkoutPage: CheckoutPage;
   productInCart: string;
   usersApi: UsersApi;
   registeredUser: RegisteredUser;
@@ -36,6 +38,9 @@ export const test = base.extend<Fixtures>({
   },
   cartPage: async ({ page }, use) => {
     await use(new CartPage(page));
+  },
+  checkoutPage: async ({ page }, use) => {
+    await use(new CheckoutPage(page));
   },
   usersApi: async ({ request }, use) => {
     await use(new UsersApi(request));

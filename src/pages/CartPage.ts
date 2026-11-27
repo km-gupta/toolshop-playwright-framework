@@ -22,4 +22,8 @@ export class CartPage {
   async expectQuantity(quantity: number): Promise<void> {
     await expect(this.quantityInputs).toHaveValue(String(quantity));
   }
+
+  async proceedToCheckout(): Promise<void> {
+    await this.proceedButton.click();
+  }
 }
