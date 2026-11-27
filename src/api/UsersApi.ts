@@ -33,11 +33,15 @@ export class UsersApi {
     return { ...user, id };
   }
 
-  async deleteUser(id: string, adminToken: string): Promise<void> {
-    const response = await this.request.delete(`${API_URL}/users/${id}`, {
-      headers: { Authorization: `Bearer ${adminToken}` },
+  async deleteUserRaw(id: string, token?: string): Promise<APIResponse> {
+    return await this.request.delete(`${API_URL}/users/${id}`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
     });
-    expect(response.status()).toBe(204);
+  }
+
+  async deleteUser(id: string, adminToken: string): Promise<void> {
+    const response = await this.deleteUserRaw(id, adminToken);
+    expect(response.status(), `Delete user failed: ${await response.text()}`).toBe(204);
   }
 
   async deleteUserAsAdmin(id: string): Promise<void> {
