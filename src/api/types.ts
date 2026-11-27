@@ -14,3 +14,5 @@ export interface RegisterResponse {
 export interface ErrorResponse {
   message: string;
 }
+
+export type ValidationErrorResponse = Record<string, string[]>;
