@@ -1,15 +1,13 @@
-import { test as base, expect, Page } from '@playwright/test';
+import { test as base, Page } from '@playwright/test';
 import { HomePage } from '../pages/HomePage';
 import { LoginPage } from '../pages/LoginPage';
 import { UsersApi } from '../api/UsersApi';
-import { createUser, RegisteredUser } from '../data/userFactory';
-import { ADMIN_USER } from '../config/env';
+import { RegisteredUser } from '../data/userFactory';
 import { AccountPage } from '../pages/AccountPage';
 import { AUTH_TOKEN_KEY, PRODUCT_NAME } from '../config/constants';
 import { ProductPage } from '../pages/ProductPage';
 import { CartPage } from '../pages/CartPage';
 import { CheckoutPage } from '../pages/CheckoutPage';
-import { RegisterResponse } from '../api/types';
 
 type Fixtures = {
   authenticatedPage: Page;
@@ -67,17 +65,11 @@ export const test = base.extend<Fixtures>({
     await use(page);
   },
   registeredUser: async ({ usersApi }, use) => {
-    const user = createUser();
-    const registerResponse = await usersApi.register(user);
-
-    const { id } = (await registerResponse.json()) as RegisterResponse;
-
-    await use({ ...user, id });
+    const user = await usersApi.createRegisteredUser();
+    await use(user);
 
     // teardown: admin deletes the user
-    const access_token = await usersApi.loginAndGetToken(ADMIN_USER.email, ADMIN_USER.password);
-    expect(access_token).toBeTruthy();
-    await usersApi.deleteUser(id, access_token);
+    await usersApi.deleteUserAsAdmin(user.id);
   },
 });
 
