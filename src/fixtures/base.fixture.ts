@@ -4,10 +4,11 @@ import { LoginPage } from '../pages/LoginPage';
 import { UsersApi } from '../api/UsersApi';
 import { RegisteredUser } from '../data/userFactory';
 import { AccountPage } from '../pages/AccountPage';
-import { AUTH_TOKEN_KEY, PRODUCT_NAME } from '../config/constants';
+import { AUTH_TOKEN_KEY } from '../config/constants';
 import { ProductPage } from '../pages/ProductPage';
 import { CartPage } from '../pages/CartPage';
 import { CheckoutPage } from '../pages/CheckoutPage';
+import { ProductsApi } from '../api/ProductsApi';
 
 type Fixtures = {
   authenticatedPage: Page;
@@ -19,6 +20,8 @@ type Fixtures = {
   checkoutPage: CheckoutPage;
   productInCart: string;
   usersApi: UsersApi;
+  productsApi: ProductsApi;
+  productName: string;
   registeredUser: RegisteredUser;
 };
 
@@ -44,13 +47,20 @@ export const test = base.extend<Fixtures>({
   usersApi: async ({ request }, use) => {
     await use(new UsersApi(request));
   },
-  productInCart: async ({ homePage, productPage }, use) => {
+  productsApi: async ({ request }, use) => {
+    await use(new ProductsApi(request));
+  },
+  productName: async ({ productsApi }, use) => {
+    const { data } = await productsApi.getProducts();
+    await use(data[0].name);
+  },
+  productInCart: async ({ homePage, productPage, productName }, use) => {
     await homePage.goto();
-    await homePage.openProduct(PRODUCT_NAME);
+    await homePage.openProduct(productName);
     await productPage.addToCart();
     await productPage.openCart();
 
-    await use(PRODUCT_NAME);
+    await use(productName);
   },
   authenticatedPage: async ({ page, usersApi, registeredUser }, use) => {
     const access_token = await usersApi.loginAndGetToken(
