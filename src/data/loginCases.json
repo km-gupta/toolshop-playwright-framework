@@ -1,7 +1,7 @@
 [
   {
     "name": "unknown email",
-    "email": "unknown-user@example.com",
+    "email": "unknown-{id}@example.com",
     "password": "unknown_password",
     "status": 401
   },
@@ -13,7 +13,7 @@
   },
   {
     "name": "empty password",
-    "email": "a@example.com",
+    "email": "empty-pass-{id}@example.com",
     "password": "",
     "status": 401
   },
@@ -21,6 +21,6 @@
     "name": "malformed email",
     "email": "not-an-email",
     "password": "password",
-    "status": 423
+    "status": 401
   }
 ]

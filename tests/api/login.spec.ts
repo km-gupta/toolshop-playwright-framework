@@ -1,6 +1,7 @@
 import { test, expect } from '../../src/fixtures/base.fixture';
 import loginCases from '../../src/data/loginCases.json';
 import { LoginResponse } from '../../src/api/types';
+import { randomUUID } from 'crypto';
 
 test.describe('Login API', { tag: ['@api', '@regression'] }, () => {
   test('returns an access token for valid credentials', async ({ usersApi, registeredUser }) => {
@@ -13,7 +14,8 @@ test.describe('Login API', { tag: ['@api', '@regression'] }, () => {
 
   for (const { name, email, password, status } of loginCases) {
     test(`login rejected: ${name}`, async ({ usersApi }) => {
-      const response = await usersApi.login(email, password);
+      const uniqueEmail = email.replace('{id}', randomUUID());
+      const response = await usersApi.login(uniqueEmail, password);
       expect(response.status()).toBe(status);
     });
   }
