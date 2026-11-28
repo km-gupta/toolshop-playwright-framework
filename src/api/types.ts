@@ -16,3 +16,14 @@ export interface ErrorResponse {
 }
 
 export type ValidationErrorResponse = Record<string, string[]>;
+
+export interface Product {
+  id: string;
+  name: string;
+  price: number;
+}
+
+export interface ProductsResponse {
+  data: Product[];
+  total: number;
+}
