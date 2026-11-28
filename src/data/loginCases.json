@@ -1,0 +1,26 @@
+[
+  {
+    "name": "unknown email",
+    "email": "unknown-user@example.com",
+    "password": "unknown_password",
+    "status": 401
+  },
+  {
+    "name": "empty email",
+    "email": "",
+    "password": "password",
+    "status": 401
+  },
+  {
+    "name": "empty password",
+    "email": "a@example.com",
+    "password": "",
+    "status": 401
+  },
+  {
+    "name": "malformed email",
+    "email": "not-an-email",
+    "password": "password",
+    "status": 423
+  }
+]

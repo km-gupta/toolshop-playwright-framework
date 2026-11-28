@@ -1,18 +1,25 @@
 import { test, expect } from '../../src/fixtures/base.fixture';
-import { WRONG_USER } from '../../src/config/env';
+import loginCases from '../../src/data/loginCases.json';
+import { LoginResponse } from '../../src/api/types';
 
 test.describe('Login API', { tag: ['@api', '@regression'] }, () => {
-  test('rejects invalid credentials with 401', async ({ usersApi }) => {
-    const res = await usersApi.login(WRONG_USER.email, WRONG_USER.password);
-    expect(res.status()).toBe(401);
-  });
-
   test('returns an access token for valid credentials', async ({ usersApi, registeredUser }) => {
     const res = await usersApi.login(registeredUser.email, registeredUser.password);
-
     expect(res.status()).toBe(200);
 
-    const body = await res.json();
+    const body = (await res.json()) as LoginResponse;
     expect(body.access_token).toEqual(expect.any(String));
+  });
+
+  for (const { name, email, password, status } of loginCases) {
+    test(`login rejected: ${name}`, async ({ usersApi }) => {
+      const response = await usersApi.login(email, password);
+      expect(response.status()).toBe(status);
+    });
+  }
+
+  test('rejects a wrong password for an existing user', async ({ usersApi, registeredUser }) => {
+    const response = await usersApi.login(registeredUser.email, 'wrong_password');
+    expect(response.status()).toBe(401);
   });
 });
