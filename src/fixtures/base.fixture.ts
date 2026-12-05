@@ -52,7 +52,11 @@ export const test = base.extend<Fixtures>({
   },
   productName: async ({ productsApi }, use) => {
     const { data } = await productsApi.getProducts();
-    await use(data[0].name);
+    const product = data.find((p) => p.in_stock);
+    if (!product) {
+      throw new Error('No in-stock product found in the first page of /products');
+    }
+    await use(product.name);
   },
   productInCart: async ({ homePage, productPage, productName }, use) => {
     await homePage.goto();
