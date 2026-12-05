@@ -17,6 +17,10 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
 
     steps:
       - uses: actions/checkout@v6
@@ -39,7 +43,7 @@ jobs:
           npx tsc --noEmit
 
       - name: Run tests
-        run: npm test
+        run: npm test -- --shard=${{ matrix.shard }}/${{ strategy.job-total }}
         env:
           ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
           ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
@@ -58,7 +62,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: allure-results
+          name: allure-results-${{ matrix.shard }}
           path: allure-results/
           retention-days: 7
 
@@ -93,7 +97,8 @@ jobs:
 
       - uses: actions/download-artifact@v6
         with:
-          name: allure-results
+          pattern: allure-results-*
+          merge-multiple: true
           path: allure-results
 
       - name: Generate report
