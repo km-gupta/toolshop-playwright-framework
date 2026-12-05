@@ -10,7 +10,6 @@ test.describe('New user registration', { tag: ['@api', '@regression'] }, () => {
     expect(registerRes.status()).toBe(201);
 
     const loginRes = await usersApi.login(newUser.email, newUser.password);
-    console.log(newUser.email, newUser.password);
     expect(loginRes.status()).toBe(200);
 
     const body = await loginRes.json();
