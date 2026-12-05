@@ -29,4 +29,9 @@ export default tseslint.config(
       'playwright/expect-expect': 'off',
     },
   },
+  {
+    rules: {
+      'no-console': 'error',
+    },
+  },
 );
