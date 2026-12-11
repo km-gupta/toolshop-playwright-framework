@@ -23,3 +23,5 @@ Thumbs.db
 # scratch file
 scratch.ts
 
+# Tool-generated runtime files
+.github/modernize/.runtime/

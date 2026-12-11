@@ -10,6 +10,7 @@ export default tseslint.config(
       'test-results',
       'allure-report',
       'allure-results',
+      '.github/modernize/**',
     ],
   },
   js.configs.recommended,

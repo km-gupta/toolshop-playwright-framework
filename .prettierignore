@@ -4,3 +4,4 @@ test-results
 package-lock.json
 allure-report
 allure-results
+.github/modernize/
